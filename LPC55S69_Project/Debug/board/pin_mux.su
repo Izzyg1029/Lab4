@@ -1,0 +1,12 @@
+C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\LPC55S69_Project\device\periph/PERI_SYSCON.h:3835:24:Chip_GetVersion	16	static
+C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\LPC55S69_Project\drivers/fsl_clock.h:983:20:CLOCK_EnableClock	24	static
+C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\LPC55S69_Project\drivers/fsl_iocon.h:182:22:IOCON_PinMuxSet	24	static
+../board/pin_mux.c:32:6:BOARD_InitBootPins	8	static
+../board/pin_mux.c:60:6:BOARD_InitDEBUG_UARTPins	16	static
+../board/pin_mux.c:172:6:BOARD_InitSWD_DEBUGPins	32	static
+../board/pin_mux.c:305:6:BOARD_InitUSBPins	32	static
+../board/pin_mux.c:409:6:BOARD_InitLEDsPins	32	static
+../board/pin_mux.c:506:6:BOARD_InitBUTTONsPins	24	static
+../board/pin_mux.c:597:6:BOARD_InitI2SPins	48	static
+../board/pin_mux.c:763:6:BOARD_InitACCELPins	24	static
+../board/pin_mux.c:844:6:MyGroup	8	static

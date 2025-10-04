@@ -1,0 +1,26 @@
+15:51:56 **** Incremental Build of configuration Debug for project Lab2_5_hello_world_cm33_core0 ****
+make -r -j8 all 
+Building file: ../source/hello_world.c
+Invoking: MCU C Compiler
+arm-none-eabi-gcc -std=gnu99 -D__REDLIB__ -DCPU_LPC55S69JBD100 -DCPU_LPC55S69JBD100_cm33 -DCPU_LPC55S69JBD100_cm33_core0 -DMCUXPRESSO_SDK -DSDK_DEBUGCONSOLE=0 -DMCUX_META_BUILD -DLPC55S69_cm33_core0_SERIES -DPRINTF_FLOAT_ENABLE=1 -DCR_PRINTF_CHAR -D__MCUXPRESSO -D__USE_CMSIS -DDEBUG -I"C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\Lab2_5_hello_world_cm33_core0\source" -I"C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\Lab2_5_hello_world_cm33_core0\drivers" -I"C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\Lab2_5_hello_world_cm33_core0\CMSIS" -I"C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\Lab2_5_hello_world_cm33_core0\CMSIS\m-profile" -I"C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\Lab2_5_hello_world_cm33_core0\device" -I"C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\Lab2_5_hello_world_cm33_core0\device\periph" -I"C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\Lab2_5_hello_world_cm33_core0\utilities" -I"C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\Lab2_5_hello_world_cm33_core0\utilities\str" -I"C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\Lab2_5_hello_world_cm33_core0\utilities\debug_console_lite" -I"C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\Lab2_5_hello_world_cm33_core0\component\uart" -I"C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\Lab2_5_hello_world_cm33_core0\board" -O0 -fno-common -g3 -gdwarf-4 -mcpu=cortex-m33 -c -ffunction-sections -fdata-sections -fno-builtin -imacros "C:\Users\grin1\Documents\MCUXpressoIDE_25.6.136\workspace\Lab2_5_hello_world_cm33_core0\source\mcux_config.h" -fmerge-constants -fmacro-prefix-map="../source/"= -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -D__REDLIB__ -fstack-usage -specs=redlib.specs -MMD -MP -MF"source/hello_world.d" -MT"source/hello_world.o" -MT"source/hello_world.d" -o "source/hello_world.o" "../source/hello_world.c"
+Finished building: ../source/hello_world.c
+ 
+Building target: Lab2_5_hello_world_cm33_core0.axf
+Invoking: MCU Linker
+arm-none-eabi-gcc -nostdlib -Xlinker -no-warn-rwx-segments -Xlinker -Map="Lab2_5_hello_world_cm33_core0.map" -Xlinker --gc-sections -Xlinker -print-memory-usage -Xlinker --sort-section=alignment -Xlinker --cref -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -T Lab2_5_hello_world_cm33_core0_Debug.ld -o "Lab2_5_hello_world_cm33_core0.axf" ./utilities/str/fsl_str.o  ./utilities/debug_console_lite/fsl_debug_console.o  ./utilities/fsl_assert.o ./utilities/fsl_memcpy.o  ./startup/boot_multicore_slave.o ./startup/startup_lpc55s69_cm33_core0.o  ./source/hello_world.o ./source/semihost_hardfault.o  ./drivers/fsl_clock.o ./drivers/fsl_common.o ./drivers/fsl_common_arm.o ./drivers/fsl_flexcomm.o ./drivers/fsl_gpio.o ./drivers/fsl_i2c.o ./drivers/fsl_power.o ./drivers/fsl_reset.o ./drivers/fsl_spi.o ./drivers/fsl_usart.o  ./device/system_LPC55S69_cm33_core0.o  ./component/uart/fsl_adapter_usart.o  ./board/board.o ./board/clock_config.o ./board/hardware_init.o ./board/pin_mux.o   
+Memory region         Used Size  Region Size  %age Used
+   PROGRAM_FLASH:       17600 B       630 KB      2.73%
+            SRAM:        8552 B       256 KB      3.26%
+           SRAMX:           0 B        32 KB      0.00%
+         USB_RAM:           0 B        16 KB      0.00%
+           SRAM4:           0 B        16 KB      0.00%
+Finished building target: Lab2_5_hello_world_cm33_core0.axf
+ 
+Performing post-build steps
+arm-none-eabi-size "Lab2_5_hello_world_cm33_core0.axf"; # arm-none-eabi-objcopy -v -O binary "Lab2_5_hello_world_cm33_core0.axf" "Lab2_5_hello_world_cm33_core0.bin" ; # checksum -p LPC55S69 -d "Lab2_5_hello_world_cm33_core0.bin";
+   text	   data	    bss	    dec	    hex	filename
+  17508	     92	   8460	  26060	   65cc	Lab2_5_hello_world_cm33_core0.axf
+ 
+
+15:51:57 Build Finished. 0 errors, 0 warnings. (took 870ms)
+

@@ -1,0 +1,63 @@
+#include <stdio.h>
+#include "board.h"
+#include "peripherals.h"
+#include "pin_mux.h"
+#include "clock_config.h"
+#include "fsl_debug_console.h"
+#include "fsl_gpio.h"
+#include "fsl_pint.h"
+#include "fsl_inputmux.h"
+
+volatile uint32_t buttonPressCount = 0;
+
+void ButtonInt(pint_pin_int_t pintr, pint_status_t *status)
+{
+    buttonPressCount++;
+
+    if (buttonPressCount == 1)
+    {
+        PRINTF("Button pressed once\r\n");
+    }
+    else
+    {
+        PRINTF("Button pressed %d times\r\n", buttonPressCount);
+    }
+
+    if (buttonPressCount >= 10)
+    {
+        GPIO_PortToggle(GPIO, BOARD_LED_BLUE_GPIO_PORT, 1u << BOARD_LED_BLUE_GPIO_PIN);
+    }
+}
+
+int main(void)
+{
+    /* Init board hardware */
+    BOARD_InitBootPins();
+    BOARD_InitBootClocks();
+    BOARD_InitBootPeripherals();
+#ifndef BOARD_INIT_DEBUG_CONSOLE_PERIPHERAL
+    BOARD_InitDebugConsole();
+#endif
+
+    PRINTF("Hello World\r\n");
+
+    /* Initialize INPUTMUX (needed for PINT) */
+    INPUTMUX_Init(INPUTMUX);
+    /* Attach the pin interrupt channel to the switch pin */
+    INPUTMUX_AttachSignal(INPUTMUX, kPINT_PinInt0, BOARD_SW3_PININT_INDEX);
+    INPUTMUX_Deinit(INPUTMUX); /* optional, save power */
+
+    /* Initialize PINT */
+    PINT_Init(PINT);
+
+    /* Configure pin interrupt 0 for falling edge on SW3 */
+    PINT_PinInterruptConfig(PINT, kPINT_PinInt0, kPINT_PinIntEnableFallEdge, ButtonInt);
+
+    /* Enable callback */
+    PINT_EnableCallback(PINT);
+
+    while (1)
+    {
+        __WFI(); // Wait for interrupt, saves CPU
+    }
+}
